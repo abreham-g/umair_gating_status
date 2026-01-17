@@ -428,9 +428,9 @@ def update_etl_config_table(engine, schema_name: str, table_name: str):
                     
             except Exception as keepa_error:
                 print(f"❌ Failed to update {keepa_etl_table}: {keepa_error}")
-            
+            # ================== UPDATE CONFIG.TIRHAK_KEEPA_DOWNLOAD ==================
             # ================== UPDATE CONFIG.TIRHAK_GATING_CONFIG ==================
-            gating_etl_table = os.getenv('ETL_GATING_CONFIG_TABLE', 'config.tirhak_gating_config')
+            gating_etl_table = os.getenv('ETL_GATING_CONFIG_TABLE', 'config.umair_gating_config')
             try:
                 if '.' in gating_etl_table:
                     gating_schema, gating_table = gating_etl_table.split('.', 1)
@@ -641,7 +641,7 @@ def process_database(profile: str, limit: int = None):
     
     # Show ETL config tables info
     keepa_etl_table = os.getenv('ETL_CONFIG_TABLE', 'config.tirhak_keepa_download')
-    gating_etl_table = os.getenv('ETL_GATING_CONFIG_TABLE', 'config.tirhak_gating_config')
+    gating_etl_table = os.getenv('ETL_GATING_CONFIG_TABLE', 'config.umair_gating_config')
     print(f"   📋 ETL config tables:")
     print(f"       1. {keepa_etl_table} (update only last_etl_run)")
     print(f"       2. {gating_etl_table} (update tablename & updated_at)")
@@ -948,16 +948,16 @@ if __name__ == "__main__":
         description='Amazon Gating Checker - Database Version',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-Examples:
-  # Check gating status using Tirhak credentials
-  python check_gated_db.py --profile tirhak
-  
-  # Check gating status using Umair credentials
-  python check_gated_db.py --profile umair
-  
-Input:  ASINs are read from table specified in INPUT_TABLE env variable
-Output: Results saved to table specified in TIRHAK_OUTPUT_TABLE or UMAIR_OUTPUT_TABLE env variable
-        """
+                    Examples:
+                    # Check gating status using Tirhak credentials
+                    python check_gated_db.py --profile tirhak
+                    
+                    # Check gating status using Umair credentials
+                    python check_gated_db.py --profile umair
+                    
+                    Input:  ASINs are read from table specified in INPUT_TABLE env variable
+                    Output: Results saved to table specified in TIRHAK_OUTPUT_TABLE or UMAIR_OUTPUT_TABLE env variable
+                """
     )
     parser.add_argument(
         '--profile',
